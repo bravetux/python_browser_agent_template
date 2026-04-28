@@ -1,0 +1,56 @@
+package_name:
+    type: str
+    placeholder: my-browser-agent
+    help: Name of the Python package.
+
+project_slug:
+    type: str
+    default: "{{ package_name.lower().replace(' ', '_').replace('_','-') }}"
+    when: false
+
+project_slug_underscore:
+    type: str
+    default: "{{ project_slug.replace('-','_') }}"
+    when: false
+
+project_description:
+    type: str
+    help: Description of the project.
+    default: "A browser-using agent built on Playwright + browser-use."
+
+github_username:
+    type: str
+    help: GitHub username or organization name.
+
+framework_name:
+    type: str
+    default: "browser-use"
+    when: false
+
+llm_provider:
+    type: str
+    help: LLM provider that drives the browser agent.
+    choices:
+        - anthropic
+        - openai
+    default: anthropic
+
+headless:
+    type: bool
+    help: Run the browser headless by default? (false = visible browser window for dev)
+    default: true
+
+_subdirectory: python-template
+_templates_suffix: ""
+
+_message_after_copy: |
+    Project "{{ project_slug }}" created.
+
+    Next steps:
+        cd {{ project_slug }}
+        cp .env.example .env       # add ANTHROPIC_API_KEY (or OPENAI_API_KEY)
+        make install
+        make playwright            # one-time: download Chromium
+        make run task="Find the price of the latest iPhone"
+
+_min_copier_version: "9.0.0"
